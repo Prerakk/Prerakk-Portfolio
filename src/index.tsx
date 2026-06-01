@@ -1,12 +1,10 @@
 import { Hono } from 'hono'
-import { renderer } from './renderer'
 
 const app = new Hono()
 
-app.use(renderer)
-
-app.get('/', (c) => {
-  return c.render(<h1>Hello!</h1>)
-})
+// Worker only handles dynamic API routes.
+// All static assets (index.html, /static/*, intro.mp4, css) are served directly
+// by the Cloudflare Pages asset handler — the worker must NOT intercept them.
+app.get('/api/health', (c) => c.json({ ok: true, name: 'Prerak Pandya Portfolio' }))
 
 export default app
